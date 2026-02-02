@@ -1,0 +1,120 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #ffd6e8, #ffe6f0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Floating hearts */
+.hearts::before {
+  content: "💖 💕 💘 💝 💗 💓 💞";
+  position: fixed;
+  top: -10%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 24px;
+  animation: floatHearts 10s linear infinite;
+  opacity: 0.6;
+}
+
+@keyframes floatHearts {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(120vh); }
+}
+
+/* Card */
+.card {
+  background: white;
+  padding: 35px 45px;
+  border-radius: 20px;
+  text-align: center;
+  width: 330px;
+  animation: fadeIn 1.2s ease;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Emoji bounce */
+.emoji {
+  font-size: 55px;
+  margin-bottom: 10px;
+}
+
+.bounce {
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* Text */
+h2 {
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+/* Buttons */
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+button {
+  padding: 10px 25px;
+  border-radius: 25px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+#yesBtn {
+  background: #ff4d6d;
+  color: white;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255,77,109,0.7); }
+  70% { box-shadow: 0 0 0 15px rgba(255,77,109,0); }
+  100% { box-shadow: 0 0 0 0 rgba(255,77,109,0); }
+}
+
+#noBtn {
+  background: #eee;
+  position: relative;
+}
+
+/* Message */
+#message {
+  margin-top: 15px;
+  font-size: 13px;
+  color: #555;
+}
